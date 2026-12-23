@@ -130,6 +130,7 @@ Substrate (Moneta) · Bridge · Consumer (Comfy-Cozy)
 
 ```sh
 pip install -e .
+# Use the same BRIDGE_EMBEDDER_MODE in every terminal.
 # In one terminal:
 bridge tail
 # In another, after some outcomes have been generated:

@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-# Memory for ComfyUI sessions.
+# Memory for Comfy-Cozy sessions.
 
 This bridge saves what worked in [Comfy-Cozy](https://github.com/JosephOIbrahim/Comfy-Cozy) to [Moneta](https://github.com/JosephOIbrahim/Moneta), then loads it back next time.
 
@@ -13,7 +13,7 @@ This bridge saves what worked in [Comfy-Cozy](https://github.com/JosephOIbrahim/
 
 <a href="#01-install"><img src="assets/readme/set-up-the-bridge.svg" alt="Set up the bridge" height="64"></a>
 
-<sub>v0.2.0 · Needs Python 3.11 or newer, <code>git</code>, and a Comfy-Cozy checkout. Moneta v1.2.0-rc2 installs with it.</sub>
+<sub>v0.2.0 · Needs Python 3.11 or newer, <code>git</code>, and a Comfy-Cozy checkout. Moneta v1.2.0-rc2 installs with it, which is older than v1.3.0, so use a separate environment if you have both.</sub>
 
 <br>
 
@@ -50,6 +50,8 @@ bridge tail --comfy-cozy-root path/to/Comfy-Cozy
 <br>
 
 **3. Bring a session back**
+
+Wait until the bridge has saved at least one result. This step replaces the saved session file, even when there is nothing to restore.
 
 ```bash
 bridge hydrate default --comfy-cozy-root path/to/Comfy-Cozy --launch
@@ -96,7 +98,7 @@ flowchart TD
 
 <br>
 
-By default, `bridge recall` can't match by meaning. To turn that on, install the extra and set the mode **before you start saving**, because both sides must use the same mode.
+By default, `bridge recall` can't match by meaning. To turn that on, install the extra and set the mode **before you start saving**, and set it again in every terminal you use. `tail`, `recall` and `hydrate` must all use the same mode, or `hydrate` can replace your session with an empty one.
 
 ```bash
 pip install -e ".[embeddings]"
@@ -140,6 +142,7 @@ It only talks to ComfyUI on your own computer unless you set `BRIDGE_ALLOW_REMOT
 | **It slows down as it grows** | A save took 76 ms at 100 memories and 685 ms at 1,000 |
 | **Success only** | Failed runs may never reach the bridge |
 | **Don't delete `cursor.json`** | Without it, old outcomes are saved again as duplicates |
+| **Notes, not workflows** | A rebuilt session brings back your notes. The workflow comes back only if an agent saved a copy of it |
 | **Restart to load** | A running Comfy-Cozy won't pick up a rebuilt session |
 
 **[Report a problem](https://github.com/JosephOIbrahim/comfy-moneta-bridge/issues)**
